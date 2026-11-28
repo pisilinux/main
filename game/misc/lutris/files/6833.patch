@@ -1,0 +1,16 @@
+--- a/lutris/util/display.py
++++ b/lutris/util/display.py
+@@ -18,7 +18,11 @@
+     GnomeDesktop = None
+     LIB_GNOME_DESKTOP_AVAILABLE = False
+ 
++if LIB_GNOME_DESKTOP_AVAILABLE and not hasattr(GnomeDesktop, "RRScreen"):
++    LIB_GNOME_DESKTOP_AVAILABLE = False
++
+ def get_display_manager():
+     screen = Gdk.Screen.get_default()
+-    if LIB_GNOME_DESKTOP_AVAILABLE:
++    if LIB_GNOME_DESKTOP_AVAILABLE and hasattr(GnomeDesktop, "RRScreen"):
+         try:
+             return DisplayManager(screen)
+         except GLib.Error:
