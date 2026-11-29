@@ -5,21 +5,33 @@
         <Name>lutris</Name>
         <Homepage>https://lutris.net</Homepage>
         <Packager>
-            <Name>Bedirhan Kurt</Name>
-            <Email>bedirhan.kurt@outlook.com</Email>
+            <Name>Erkan Işık</Name>
+            <Email>erkanisik@pisilinux.org</Email>
         </Packager>
         <License>GPL-3.0-only</License>
         <Icon>lutris</Icon>
-        <Summary xml:lang="en">Play all your games on Linux</Summary>
-        <Description xml:lang="en">Lutris is a video game preservation platform aiming to keep your video game collection up and running for the years to come.</Description>
-        <Summary xml:lang="tr">Linux'ta tüm oyunlarınızı oynayın</Summary>
-        <Description xml:lang="tr">Lutris, video oyunu koleksiyonunuzu yıllarca ayakta tutmayı amaçlayan bir video oyunu saklama platformudur.</Description>
+        <Summary>Open Gaming Platform</Summary>
+        <Description>Lutris is an open gaming platform for Linux that helps you install and manage your games in a unified interface.</Description>
         <BuildDependencies>
             <Dependency>gettext</Dependency>
             <Dependency>meson</Dependency>
             <Dependency>ninja</Dependency>
+            <Dependency>protobuf</Dependency>
+            <Dependency>python3-poetry-core</Dependency>
+            <Dependency>python3-protobuf</Dependency>
+            <Dependency>libxml2-devel</Dependency>
+            <Dependency>bash-completion</Dependency>
         </BuildDependencies>
-        <Archive sha1sum="3f07ae4fffb6c1047dc363fd91fd6d7ca651479f" type="targz">https://github.com/lutris/lutris/archive/refs/tags/v0.5.22.tar.gz</Archive>
+        <Archive sha1sum="90361ecdb17001730a5bd051a87f72d65777360d" type="targz">
+            https://codeload.github.com/lutris/lutris/tar.gz/refs/tags/v0.5.23
+        </Archive>
+       
+        <Archive sha1sum="c7bf97a3d878eebd5efa35b1ea215b17b0af9c5f" type="targz">
+            https://codeload.github.com/bartok765/galaxy_blizzard_plugin/tar.gz/refs/heads/master
+        </Archive>
+        <AdditionalFiles>
+            <AdditionalFile target="6833.patch">6833.patch</AdditionalFile>
+        </AdditionalFiles>
     </Source>
 
     <Package>
@@ -39,11 +51,9 @@
             <Dependency>psmisc</Dependency>
             <Dependency>python3</Dependency>
             <Dependency>python3-cairo</Dependency>
-            <Dependency>python3-certifi</Dependency>
-            <Dependency>dbus-python3</Dependency>
+            <Dependency>python3-certifi</Dependency>           
             <Dependency>python3-distro</Dependency>
             <Dependency>python3-evdev</Dependency>
-            <Dependency>python3-pygobject3</Dependency>
             <Dependency>python3-lxml</Dependency>
             <Dependency>python3-moddb</Dependency>
             <Dependency>python3-pillow</Dependency>
@@ -53,19 +63,10 @@
             <Dependency>unzip</Dependency>
             <Dependency>webkit2gtk-4.1</Dependency>
             <Dependency>xdg-desktop-portal</Dependency>
-            <Dependency>gamemode</Dependency>
-            <Dependency>ayatana-libappindicator</Dependency>
-            <Dependency>gnutls-32bit</Dependency>
-            <Dependency>vkd3d</Dependency>
-            <Dependency>mesa-glu-32bit</Dependency>
-            <Dependency>python3-protobuf</Dependency>
-            <Dependency>vulkan-tools</Dependency>
-            <Dependency>wine</Dependency>
-            <Dependency>winetricks</Dependency>
-            <Dependency>xorg-app</Dependency>
+            <Dependency>libXrandr</Dependency>
         </RuntimeDependencies>
         <Files>
-            <Path fileType="data">/usr/lib/python3*</Path>
+            <Path fileType="library">/usr/lib/python3*</Path>
             <Path fileType="data">/usr/share/applications</Path>
             <Path fileType="man">/usr/share/man</Path>
             <Path fileType="data">/usr/share/locale</Path>
@@ -79,10 +80,17 @@
     </Package>
 
     <History>
+        <Update release="3">
+            <Date>2026-11-28</Date>
+            <Version>0.5.23</Version>
+            <Comment>Arch PKGBUILD bağımlılıkları ve galaxy-blizzard-plugin arşivi uyarlandı, PR 6833 yaması entegre edildi.</Comment>
+            <Name>Erkan Işık</Name>
+            <Email>erkanisik@pisilinux.org</Email>
+        </Update>
         <Update release="2">
             <Date>2026-10-23</Date>
             <Version>0.5.22</Version>
-            <Comment>Version 0.5.22; build with Meson installs the Python module under /usr, missing runtime dependencies added.</Comment>
+            <Comment>Version 0.5.22 update.</Comment>
             <Name>Erkan Işık</Name>
             <Email>erkanisik@pisilinux.org</Email>
         </Update>
