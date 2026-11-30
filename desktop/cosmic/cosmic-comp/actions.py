@@ -12,7 +12,7 @@ from pisi.actionsapi import get
 
 def setup():
     shelltools.system('cargo fetch --locked')
-    # shelltools.system("""sed 's/lto = "fat"/lto = "thin"/' -i Cargo.toml""")
+    shelltools.system("""sed 's/lto = "fat"/lto = "thin"/' -i Cargo.toml""")
 
 def build():
     shelltools.system('export RUSTFLAGS+=" -C link-arg=-fuse-ld=lld"')
