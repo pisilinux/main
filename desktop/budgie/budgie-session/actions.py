@@ -8,7 +8,8 @@ from pisi.actionsapi import mesontools
 from pisi.actionsapi import pisitools
 
 def setup():
-    mesontools.configure("-Dsystemd=false \
+    mesontools.configure("--libexecdir=/usr/lib/budgie-session \
+                          -Dsystemd=false \
                           -Dsystemd_journal=false \
                           -Dsystemd_session=disable")
 
@@ -17,5 +18,5 @@ def build():
 
 def install():
     mesontools.install()
-    
+
     pisitools.dodoc("AUTHORS", "COPYING", "MAINTAINERS")
