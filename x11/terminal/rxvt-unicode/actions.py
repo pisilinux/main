@@ -35,6 +35,7 @@ i = ''.join([
     ])
 
 def setup():
+    shelltools.export("CXXFLAGS", "%s -std=gnu++17" % get.CXXFLAGS())
     autotools.configure(i)
 
 def build():
