@@ -8,7 +8,7 @@ from pisi.actionsapi import shelltools
 from pisi.actionsapi import pisitools
 from pisi.actionsapi import get
 
-VERSION = "3.2.2"
+VERSION = "3.2.4"
 BOOTSTRAP_DIR = "bootstrap"
 BOOTSTRAP_COMPILER = (
     BOOTSTRAP_DIR + "/lib/fpc/" + VERSION + "/ppcx64"
@@ -117,7 +117,7 @@ def install():
     )
 
     pisitools.insinto(
-        "/usr/share/doc/fpc-3.2.2",
+        "/usr/share/doc/fpc",
         "fpcsrc/rtl/COPYING.FPC"
     )
 
@@ -131,5 +131,23 @@ def install():
             INSTALL_DIR,
             INSTALL_DIR,
             INSTALL_DIR
+        )
+    )
+
+    shelltools.system(
+        'if [ -d "%s/usr/share/doc/fpc-%s" ]; then '
+        'mkdir -p "%s/usr/share/doc/fpc"; '
+        'mv "%s/usr/share/doc/fpc-%s"/* "%s/usr/share/doc/fpc/"; '
+        'rmdir "%s/usr/share/doc/fpc-%s"; '
+        'fi'
+        % (
+            INSTALL_DIR,
+            VERSION,
+            INSTALL_DIR,
+            INSTALL_DIR,
+            VERSION,
+            INSTALL_DIR,
+            INSTALL_DIR,
+            VERSION,
         )
     )
