@@ -1,26 +1,27 @@
-
-#!/usr/bin/env python
+#!/usr/bin/python
 # -*- coding: utf-8 -*-
+#
+# Licensed under the GNU General Public License, version 3.
+# See the file https://www.gnu.org/licenses/gpl-3.0.txt
 
-from pisi.actionsapi import autotools
+from pisi.actionsapi import cmaketools
+from pisi.actionsapi import mesontools
 from pisi.actionsapi import pisitools
-from pisi.actionsapi import shelltools
-from pisi.actionsapi import get
 
 def setup():
-    shelltools.system("./autogen.sh")
-    autotools.configure("--prefix=/usr \
-                        --sysconfdir=/etc \
-                        --enable-debug=no \
-                        --enable-xrandr \
-                        --enable-xinerama \
-                        --enable-xft \
-                        --enable-alsa \
-                        --enable-oss \
-                        --enable-sndfile")
+    cmaketools.configure("-B build -G Ninja \
+                          -DCMAKE_INSTALL_PREFIX=/usr \
+                          -DCFGDIR=/etc/icewm \
+                          -DCMAKE_BUILD_TYPE=Release \
+                          -DCONFIG_LIBRSVG=ON \
+                          -DCONFIG_XPM=ON \
+                          -Wno-author")
 
 def build():
-    autotools.make()
+    mesontools.build()
 
 def install():
-    autotools.rawInstall("DESTDIR=%s" % get.installDIR())
+    mesontools.install()
+    pisitools.removeDir("/var")
+
+    pisitools.dodoc("AUTHORS", "COPYING", "README*", "ChangeLog")
