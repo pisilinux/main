@@ -7,13 +7,13 @@
 from pisi.actionsapi import cmaketools, pisitools, get
 
 def setup():
-	cmaketools.configure("-DUSE_GTK3=1")
+    cmaketools.configure("-DLUA_TYPE=C \
+                          -DCMAKE_INSTALL_PREFIX=/usr")
 
 def build():
-	cmaketools.make()
+    cmaketools.make()
 
 def install():
-	cmaketools.rawInstall("DESTDIR=%s" % get.installDIR())
+    cmaketools.rawInstall("DESTDIR=%s" % get.installDIR())
 
-	pisitools.dodoc("LICENSE.txt", "README.md")
-
+    pisitools.dodoc("installer/License.txt", "README.md")
