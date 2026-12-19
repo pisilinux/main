@@ -26,5 +26,8 @@ def install():
 
     pisitools.remove("/usr/lib/xorg/protocol.txt")
     pisitools.remove("/usr/share/man/man1/Xserver.1")
+
+    shelltools.copytree("%s/usr/share/pkgconfig" % get.installDIR(), "%s/usr/lib/pkgconfig" % get.installDIR())
+    pisitools.removeDir("/usr/share/pkgconfig")
     
     pisitools.dodoc("COPYING", "README*")
