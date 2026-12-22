@@ -58,9 +58,11 @@ def install():
 	
     if get.buildTYPE() == "emul32":
        pisitools.remove("/usr/lib32/libgomp.so")
+       pisitools.remove("/usr/lib32/libgomp.so.1")
        pisitools.remove("/usr/lib32/libarcher_static.a")
     else:
        pisitools.remove("/usr/lib/libgomp.so")
+       pisitools.remove("/usr/lib/libgomp.so.1")
        pisitools.remove("/usr/lib/libarcher_static.a")
 
 

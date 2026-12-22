@@ -38,6 +38,8 @@ def build():
     shelltools.export("XCFLAGS", get.CFLAGS())
 
     # Use system zlib
+    shelltools.export("USE_SYSTEM_ZLIB", "1")
+    shelltools.export("ZLIB_LIBS", "-lz")
     shelltools.export("PKG_CONFIG_ALLOW_SYSTEM_LIBS", "1")
     shelltools.export("PKG_CONFIG_ALLOW_SYSTEM_CFLAGS", "1")
 

@@ -9,6 +9,7 @@ def setup():
     mesontools.configure(
         "--buildtype=plain "
         "-D systemd=disabled "
+        " -Ddoc=disabled "
         "-D systemd-system-service=false "
         "-D systemd-user-service=false "
         "-D elogind=enabled "

@@ -1,78 +1,68 @@
+#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 #
 # Licensed under the GNU General Public License, version 3.
 # See the file http://www.gnu.org/licenses/gpl.txt
 
-from pisi.actionsapi import autotools
 from pisi.actionsapi import pisitools
+from pisi.actionsapi import mesontools
 from pisi.actionsapi import shelltools
 from pisi.actionsapi import get
 
 def setup():
-    #shelltools.system("patch -Rp1 < 0001-revert-dpi-calculation.patch")
-    autotools.autoreconf("-fi")
+    mesontools.configure("-Dxorg=true \
+                          -Dxvfb=true \
+                          -Dxnest=true \
+                          -Dxephyr=true \
+                          -Dglamor=true \
+                          -Dsuid_wrapper=true \
+                          -Dipv6=true \
+                          -Dxcsecurity=true \
+                          -Ddri2=true \
+                          -Ddri3=true \
+                          -Ddrm=true \
+                          -Dudev=true \
+                          -Dudev_kms=true \
+                          -Dhal=false \
+                          -Dsystemd_logind=false \
+                          -Dsystemd_notify=false \
+                          -Dxselinux=false \
+                          -Ddtrace=false \
+                          -Ddocs=false \
+                          -Ddevel-docs=false \
+                          -Dint10=x86emu \
+                          -Dxkb_dir=/usr/share/X11/xkb \
+                          -Dxkb_output_dir=/var/lib/xkb \
+                          -Dserverconfigdir=/etc/X11 \
+                          -Dfontrootdir=/usr/share/fonts \
+                          -Ddefault_font_path=catalogue:/etc/X11/fontpath.d,built-ins \
+                          -Dmodule_dir=/usr/lib/xorg/modules \
+                          -Dvendor_name=PisiLinux \
+                          -Dvendor_name_short='Pisi GNU/Linux Community' \
+                          -Dbuilder_string='Package: %s'" % get.srcTAG())
 
-    autotools.configure("--enable-install-libxf86config \
-                         --disable-systemd-logind \
-                         --enable-ipv6 \
-                         --enable-aiglx \
-                         --enable-glx-tls \
-                         --enable-composite \
-                         --enable-xcsecurity \
-                         --enable-record \
-                         --enable-dri \
-                         --enable-dri2 \
-                         --enable-glamor \
-                         --disable-xwayland \
-                         --enable-config-udev \
-                         --disable-config-hal \
-                         --enable-xfree86-utils \
-                         --enable-xorg \
-                         --enable-dmx \
-                         --enable-xvfb \
-                         --enable-xnest \
-                         --enable-kdrive \
-                         --enable-xfont \
-                         --enable-kdrive-evdev \
-                         --enable-kdrive-kbd \
-                         --enable-kdrive-mouse \
-                         --enable-xephyr \
-                         --enable-xfake \
-                         --enable-suid-wrapper \
-                         --disable-xfbdev \
-                         --disable-devel-docs \
-                         --disable-static \
-                         --without-doxygen \
-                         --with-pic \
-                         --without-dtrace \
-                         --with-int10=x86emu \
-                         --with-os-name=\"PisiLinux\" \
-                         --with-os-vendor=\"Pisi GNU/Linux Community\" \
-                         --with-builderstring=\"Package: %s\" \
-                         --with-fontrootdir=/usr/share/fonts \
-                         --with-default-font-path=catalogue:/etc/X11/fontpath.d,built-ins \
-                         --with-xkb-output=/var/lib/xkb \
-                         --with-dri-driver-path=/usr/lib/xorg/modules/dri \
-                         --without-xmlto \
-                         --without-fop \
-                         --localstatedir=/var \
-                         PCI_TXT_IDS_DIR=/usr/share/X11/pci \
-                         " % get.srcTAG())
-
-    pisitools.dosed("libtool", " -shared ", " -Wl,-O1,--as-needed -shared ")
+    # -Dxf86bigfont=true \
+                                  # -Dxf86-input-inputtest=false \
 
 def build():
-    autotools.make()
+    mesontools.build()
 
 def install():
-    autotools.rawInstall("DESTDIR=%s" % get.installDIR())
+    mesontools.install()
 
     pisitools.dodir("/etc/X11/fontpath.d")
     pisitools.dodir("/etc/X11/xorg.conf.d")
     pisitools.dodir("/usr/share/X11/pci")
     pisitools.dodir("/usr/share/X11/xorg.conf.d")
 
-    # Remove empty dir
-    pisitools.removeDir("/var/log")
+    # Meson ile protocol.txt ve Xserver man sayfası farklı yollara kurulabilir
+    # pisitools.remove("/usr/share/xorg/protocol.txt")
+    pisitools.remove("/usr/share/man/man1/Xserver.1")
+
+    shelltools.copy("%s/etc/X11/protocol.txt" % get.installDIR(), "%s/usr/lib/xorg/protocol.txt" % get.installDIR())
+    pisitools.remove("/etc/X11/protocol.txt")
+
+    # Boş log dizinini kaldır
+    # pisitools.removeDir("/var/log")
 
     pisitools.dodoc("COPYING", "README*")
