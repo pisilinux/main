@@ -50382,7 +50382,7 @@ complete albums that you have purchased from Amazon.</Description>
                 <Dependency>libpcap-devel</Dependency>
                 <Dependency>openssl-devel</Dependency>
                 <Dependency>zlib-devel</Dependency>
-                <Dependency>lua-devel</Dependency>
+                <Dependency>lua54-devel</Dependency>
                 <Dependency>apr-devel</Dependency>
                 <Dependency>python3-build</Dependency>
                 <Dependency>python3-pygobject3-devel</Dependency>
@@ -50401,7 +50401,7 @@ complete albums that you have purchased from Amazon.</Description>
                 <Dependency>libpcap</Dependency>
                 <Dependency>openssl</Dependency>
                 <Dependency>libgcc</Dependency>
-                <Dependency>lua</Dependency>
+                <Dependency>lua54</Dependency>
                 <Dependency>zlib</Dependency>
                 <Dependency>apr</Dependency>
             </RuntimeDependencies>
@@ -162960,6 +162960,102 @@ contacts, tasks, and calendar information.</Summary>
     </SpecFile>
     <SpecFile>
         <Source>
+            <Name>lua-lgi</Name>
+            <Homepage>https://github.com/pavouk/lgi</Homepage>
+            <Packager>
+                <Name>Pisi Linux Community</Name>
+                <Email>admin@pisilinux.org</Email>
+            </Packager>
+            <License>MIT</License>
+            <IsA>library</IsA>
+            <PartOf>programming.language</PartOf>
+            <Summary xml:lang="en">Lua bindings for gnome/gobject using gobject-introspection library</Summary>
+            <Description xml:lang="en">GObject-Introspection kütüphanesi kullanılarak oluşturulmuş, GNOME/GObject&apos;e yönelik Lua bağlamaları</Description>
+            <Archive type="targz" sha1sum="1fed9371a131e5598faa477d31fdf9cc0de520ed" name="lgi-0.9.2.tar.gz">https://github.com/pavouk/lgi/archive/0.9.2/lgi-0.9.2.tar.gz</Archive>
+            <BuildDependencies>
+                <Dependency>lua-devel</Dependency>
+                <Dependency>lua51-devel</Dependency>
+                <Dependency>lua52-devel</Dependency>
+                <Dependency>lua54-devel</Dependency>
+                <Dependency>glib2-devel</Dependency>
+                <Dependency>libffi-devel</Dependency>
+                <Dependency>gobject-introspection-devel</Dependency>
+            </BuildDependencies>
+            <Patches>
+                <Patch level="1">lua54.patch</Patch>
+                <Patch level="1">0001-Use-TypeClass.get-instead-of-.ref.patch</Patch>
+                <Patch level="1">0002-ffi-conform-load_enum-to-GLib-2.87.0.patch</Patch>
+            </Patches>
+            <SourceURI>programming/language/lua-lgi/pspec.xml</SourceURI>
+        </Source>
+        <Package>
+            <Name>lua-lgi</Name>
+            <RuntimeDependencies>
+                <Dependency>glib2</Dependency>
+                <Dependency>libffi</Dependency>
+                <Dependency>gobject-introspection</Dependency>
+            </RuntimeDependencies>
+            <Files>
+                <Path fileType="library">/usr/lib/lua/5.5</Path>
+                <Path fileType="data">/usr/share/lua/5.5</Path>
+                <Path fileType="data">/usr/share/lgi/samples</Path>
+                <Path fileType="doc">/usr/share/doc/lgi</Path>
+            </Files>
+        </Package>
+        <Package>
+            <Name>lua54-lgi</Name>
+            <RuntimeDependencies>
+                <Dependency>glib2</Dependency>
+                <Dependency>libffi</Dependency>
+                <Dependency>gobject-introspection</Dependency>
+            </RuntimeDependencies>
+            <Files>
+                <Path fileType="library">/usr/lib/lua/5.4</Path>
+                <Path fileType="data">/usr/share/lua/5.4</Path>
+                <Path fileType="data">/usr/share/lgi5.4/samples</Path>
+                <Path fileType="doc">/usr/share/doc/lgi5.4</Path>
+            </Files>
+        </Package>
+        <Package>
+            <Name>lua52-lgi</Name>
+            <RuntimeDependencies>
+                <Dependency>glib2</Dependency>
+                <Dependency>libffi</Dependency>
+                <Dependency>gobject-introspection</Dependency>
+            </RuntimeDependencies>
+            <Files>
+                <Path fileType="library">/usr/lib/lua/5.2</Path>
+                <Path fileType="data">/usr/share/lua/5.2</Path>
+                <Path fileType="data">/usr/share/lgi5.2/samples</Path>
+                <Path fileType="doc">/usr/share/doc/lgi5.2</Path>
+            </Files>
+        </Package>
+        <Package>
+            <Name>lua51-lgi</Name>
+            <RuntimeDependencies>
+                <Dependency>glib2</Dependency>
+                <Dependency>libffi</Dependency>
+                <Dependency>gobject-introspection</Dependency>
+            </RuntimeDependencies>
+            <Files>
+                <Path fileType="library">/usr/lib/lua/5.1</Path>
+                <Path fileType="data">/usr/share/lua/5.1</Path>
+                <Path fileType="data">/usr/share/lgi5.1/samples</Path>
+                <Path fileType="doc">/usr/share/doc/lgi5.1</Path>
+            </Files>
+        </Package>
+        <History>
+            <Update release="1">
+                <Date>2026-12-23</Date>
+                <Version>0.9.2</Version>
+                <Comment>First release</Comment>
+                <Name>Pisi Linux Community</Name>
+                <Email>admin@pisilinux.org</Email>
+            </Update>
+        </History>
+    </SpecFile>
+    <SpecFile>
+        <Source>
             <Name>tcltk</Name>
             <Homepage>http://www.tcl.tk</Homepage>
             <Packager>
@@ -168807,13 +168903,15 @@ contacts, tasks, and calendar information.</Summary>
             <Summary xml:lang="en">Lightweight system monitor for X.</Summary>
             <Description xml:lang="en">Conky is a free, light-weight system monitor for X, that displays any kind of information on your desktop.</Description>
             <Archive type="targz" sha1sum="95ed3cfd38ce3f93f25498eab924cbf017aa53e9" name="v1.25.3.tar.gz">https://github.com/brndnmtthws/conky/archive/refs/tags/v1.25.3.tar.gz</Archive>
-            <Archive type="gz" sha1sum="79461a66e3e3a852577602c57f6a2b909cdacb84" target="conky-1.25.3" name="conky.1.gz">https://github.com/brndnmtthws/conky/releases/download/v1.25.3/conky.1.gz</Archive>
+            <Archive type="gz" sha1sum="79461a66e3e3a852577602c57f6a2b909cdacb84" target="conky-1.27.2" name="conky.1.gz">https://github.com/brndnmtthws/conky/releases/download/v1.25.3/conky.1.gz</Archive>
             <BuildDependencies>
                 <Dependency>git</Dependency>
                 <Dependency>ninja</Dependency>
                 <Dependency>cmake</Dependency>
-                <Dependency>lua-devel</Dependency>
+                <Dependency>lua54-devel</Dependency>
                 <Dependency>curl-devel</Dependency>
+                <Dependency>cairo-devel</Dependency>
+                <Dependency>imlib2-devel</Dependency>
                 <Dependency>libX11-devel</Dependency>
                 <Dependency>libXft-devel</Dependency>
                 <Dependency>python3-devel</Dependency>
@@ -168826,8 +168924,10 @@ contacts, tasks, and calendar information.</Summary>
         <Package>
             <Name>conky</Name>
             <RuntimeDependencies>
-                <Dependency>lua</Dependency>
+                <Dependency>lua54</Dependency>
                 <Dependency>curl</Dependency>
+                <Dependency>cairo</Dependency>
+                <Dependency>imlib2</Dependency>
                 <Dependency>libXft</Dependency>
                 <Dependency>libX11</Dependency>
                 <Dependency>libgcc</Dependency>
@@ -382979,7 +383079,7 @@ from a wide variety of machine architectures.</Description>
             <Description xml:lang="tr">Poppler, xpdf koduna dayanan bir PDF hazırlama kitaplığıdır.</Description>
             <Description xml:lang="pl">Wspólna biblioteka renderująca PDF do integrowania oglądania PDF w aplikacjach desktopowych (oparta na kodzie xpdf-3.0).</Description>
             <Icon>poppler</Icon>
-            <Archive type="tarxz" sha1sum="24636705edd455ef8e23dfd7bddcf16e69a7d3fe" name="poppler-26.08.0.tar.xz">https://poppler.freedesktop.org/poppler-26.08.0.tar.xz</Archive>
+            <Archive type="tarxz" sha1sum="53498d78623a1ab14187e243d277edc18c12e5be" name="poppler-26.12.0.tar.xz">https://poppler.freedesktop.org/poppler-26.12.0.tar.xz</Archive>
             <BuildDependencies>
                 <Dependency>cmake</Dependency>
                 <Dependency>nss-devel</Dependency>
@@ -382992,9 +383092,11 @@ from a wide variety of machine architectures.</Description>
                 <Dependency>libpng-devel</Dependency>
                 <Dependency>gpgmepp-devel</Dependency>
                 <Dependency>python3-devel</Dependency>
+                <Dependency>harfbuzz-devel</Dependency>
                 <Dependency>freetype-devel</Dependency>
                 <Dependency>openjpeg2-devel</Dependency>
                 <Dependency>fontconfig-devel</Dependency>
+                <Dependency>python3-setuptools</Dependency>
                 <Dependency>libjpeg-turbo-devel</Dependency>
                 <Dependency>gobject-introspection-devel</Dependency>
                 <Dependency versionFrom="1.17.8">cairo-devel</Dependency>
@@ -383016,6 +383118,7 @@ from a wide variety of machine architectures.</Description>
                 <Dependency>libgcc</Dependency>
                 <Dependency>libpng</Dependency>
                 <Dependency>gpgmepp</Dependency>
+                <Dependency>harfbuzz</Dependency>
                 <Dependency>freetype</Dependency>
                 <Dependency>openjpeg2</Dependency>
                 <Dependency>fontconfig</Dependency>
@@ -383037,7 +383140,7 @@ from a wide variety of machine architectures.</Description>
                 <Dependency>lcms2</Dependency>
                 <Dependency>libgcc</Dependency>
                 <Dependency>freetype</Dependency>
-                <Dependency release="23">poppler</Dependency>
+                <Dependency release="24">poppler</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="executable">/usr/bin</Path>
@@ -383047,12 +383150,13 @@ from a wide variety of machine architectures.</Description>
         <Package>
             <Name>poppler-qt5</Name>
             <Summary xml:lang="en">Qt wrapper for poppler</Summary>
+            <Summary xml:lang="tr">Poppler için Qt5 bağlayıcısı</Summary>
             <RuntimeDependencies>
                 <Dependency>lcms2</Dependency>
                 <Dependency>libgcc</Dependency>
                 <Dependency>qt5-base</Dependency>
                 <Dependency>freetype</Dependency>
-                <Dependency release="23">poppler</Dependency>
+                <Dependency release="24">poppler</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="library">/usr/lib/libpoppler-qt5.so*</Path>
@@ -383061,10 +383165,11 @@ from a wide variety of machine architectures.</Description>
         <Package>
             <Name>poppler-qt5-devel</Name>
             <Summary xml:lang="en">Development files for poppler-qt</Summary>
+            <Summary xml:lang="tr">poppler-qt5 için geliştirme dosyaları</Summary>
             <RuntimeDependencies>
                 <Dependency>freetype-devel</Dependency>
-                <Dependency release="23">poppler-qt5</Dependency>
-                <Dependency release="23">poppler-devel</Dependency>
+                <Dependency release="24">poppler-qt5</Dependency>
+                <Dependency release="24">poppler-devel</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="header">/usr/include/poppler/qt5</Path>
@@ -383074,12 +383179,13 @@ from a wide variety of machine architectures.</Description>
         <Package>
             <Name>poppler-qt6</Name>
             <Summary xml:lang="en">Qt wrapper for poppler</Summary>
+            <Summary xml:lang="tr">Poppler için Qt6 bağlayıcısı</Summary>
             <RuntimeDependencies>
                 <Dependency>lcms2</Dependency>
                 <Dependency>libgcc</Dependency>
                 <Dependency>qt6-base</Dependency>
                 <Dependency>freetype</Dependency>
-                <Dependency release="23">poppler</Dependency>
+                <Dependency release="24">poppler</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="library">/usr/lib/libpoppler-qt6.so*</Path>
@@ -383088,10 +383194,11 @@ from a wide variety of machine architectures.</Description>
         <Package>
             <Name>poppler-qt6-devel</Name>
             <Summary xml:lang="en">Development files for poppler-qt</Summary>
+            <Summary xml:lang="tr">poppler-qt6 için geliştirme dosyaları</Summary>
             <RuntimeDependencies>
                 <Dependency>freetype-devel</Dependency>
-                <Dependency release="23">poppler-qt6</Dependency>
-                <Dependency release="23">poppler-devel</Dependency>
+                <Dependency release="24">poppler-qt6</Dependency>
+                <Dependency release="24">poppler-devel</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="header">/usr/include/poppler/qt6</Path>
@@ -383104,7 +383211,7 @@ from a wide variety of machine architectures.</Description>
             <Summary xml:lang="tr">Poppler için C++ bağlayıcısı</Summary>
             <RuntimeDependencies>
                 <Dependency>libgcc</Dependency>
-                <Dependency release="23">poppler</Dependency>
+                <Dependency release="24">poppler</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="library">/usr/lib/libpoppler-cpp.so*</Path>
@@ -383115,8 +383222,8 @@ from a wide variety of machine architectures.</Description>
             <Summary xml:lang="en">Development files for poppler-cpp</Summary>
             <Summary xml:lang="tr">poppler-cpp için geliştirme dosyaları</Summary>
             <RuntimeDependencies>
-                <Dependency release="23">poppler-cpp</Dependency>
-                <Dependency release="23">poppler-devel</Dependency>
+                <Dependency release="24">poppler-cpp</Dependency>
+                <Dependency release="24">poppler-devel</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="header">/usr/include/poppler/cpp</Path>
@@ -383132,7 +383239,7 @@ from a wide variety of machine architectures.</Description>
                 <Dependency>glib2</Dependency>
                 <Dependency>libgcc</Dependency>
                 <Dependency>freetype</Dependency>
-                <Dependency release="23">poppler</Dependency>
+                <Dependency release="24">poppler</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="library">/usr/lib/libpoppler-glib.so*</Path>
@@ -383148,8 +383255,8 @@ from a wide variety of machine architectures.</Description>
                 <Dependency>gtk2-devel</Dependency>
                 <Dependency>glib2-devel</Dependency>
                 <Dependency>cairo-devel</Dependency>
-                <Dependency release="23">poppler-glib</Dependency>
-                <Dependency release="23">poppler-devel</Dependency>
+                <Dependency release="24">poppler-glib</Dependency>
+                <Dependency release="24">poppler-devel</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="header">/usr/include/poppler/glib</Path>
@@ -383174,7 +383281,7 @@ from a wide variety of machine architectures.</Description>
                 <Dependency>openjpeg2-devel</Dependency>
                 <Dependency>fontconfig-devel</Dependency>
                 <Dependency>libjpeg-turbo-devel</Dependency>
-                <Dependency release="23">poppler</Dependency>
+                <Dependency release="24">poppler</Dependency>
             </RuntimeDependencies>
             <Files>
                 <Path fileType="header">/usr/include</Path>
@@ -383183,6 +383290,13 @@ from a wide variety of machine architectures.</Description>
             </Files>
         </Package>
         <History>
+            <Update release="24">
+                <Date>2026-12-23</Date>
+                <Version>26.12.0</Version>
+                <Comment>Version bump</Comment>
+                <Name>Pisi Linux Community</Name>
+                <Email>admin@pisilinux.org</Email>
+            </Update>
             <Update release="23">
                 <Date>2026-08-09</Date>
                 <Version>26.08.0</Version>
@@ -400618,7 +400732,7 @@ uses SIMD instructions (MMX, SSE2, etc.) to accelerate baseline JPEG compression
                 <Dependency>potrace</Dependency>
                 <Dependency>libgomp</Dependency>
                 <Dependency>intltool</Dependency>
-                <Dependency>lua-devel</Dependency>
+                <Dependency>lua54-devel</Dependency>
                 <Dependency>llvm-libs</Dependency>
                 <Dependency>llvm-mlir</Dependency>
                 <Dependency>llvm-polly</Dependency>
@@ -400671,7 +400785,7 @@ uses SIMD instructions (MMX, SSE2, etc.) to accelerate baseline JPEG compression
             <Name>darktable</Name>
             <Summary xml:lang="en">darktable is an open source photography workflow application and RAW developer.</Summary>
             <RuntimeDependencies>
-                <Dependency>lua</Dependency>
+                <Dependency>lua54</Dependency>
                 <Dependency>gmic</Dependency>
                 <Dependency>webp</Dependency>
                 <Dependency>cups</Dependency>
