@@ -15,13 +15,8 @@ def setup():
     shelltools.makedirs("build")
     shelltools.cd("build")
 
-    options = "-DCMAKE_BUILD_TYPE=Release \
-               -DCMAKE_INSTALL_PREFIX=/usr \
-               -DCMAKE_INSTALL_LIBDIR=lib \
-               -DENABLE_UNSTABLE_API_ABI_HEADERS=ON \
-               -DENABLE_XPDF_HEADERS=ON \
-               -DENABLE_QT6:BOOL=ON \
-              "
+    options = "-DCMAKE_INSTALL_PREFIX=/usr \
+               -DENABLE_UNSTABLE_API_ABI_HEADERS=ON"
 
     # if get.buildTYPE() == "emul32":
         # options = " -DCMAKE_INSTALL_LIBDIR=/usr/lib32 \
