@@ -34,18 +34,18 @@ def build():
 
 def install():
     options = "TO_BIN=\"lua5.4 luac5.4\" \
-               TO_LIB='liblua5.4.so liblua5.4.so.5.4 liblua5.4.so.5.4.8'  \
+               TO_LIB='liblua5.4.so liblua5.4.so.5.4 liblua5.4.so.%s'  \
                INSTALL_DATA=\"cp -d\" \
                INSTALL_TOP=\"%s/usr\"  \
                INSTALL_INC=\"%s/usr/include/lua5.4\" \
-               INSTALL_MAN=%s/usr/share/man/man1" % (get.installDIR(),get.installDIR(),get.installDIR())
+               INSTALL_MAN=%s/usr/share/man/man1" % (get.srcVERSION(), get.installDIR(),get.installDIR(),get.installDIR())
     autotools.rawInstall(options)
 
     pisitools.removeDir("/usr/share/lua")
     pisitools.removeDir("/usr/lib/lua")
 
     pisitools.dosym("/usr/lib/liblua5.4.so", "/usr/lib/liblua.so.5.4")
-    pisitools.dosym("/usr/lib/liblua5.4.so", "/usr/lib/liblua.so.5.4.8")
+    pisitools.dosym("/usr/lib/liblua5.4.so", "/usr/lib/liblua.so.%s" % get.srcVERSION())
 
     docs = [ "*.html", "*.png", "*.css", "*.gif" ]
     for d in docs:
