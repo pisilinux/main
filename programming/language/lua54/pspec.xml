@@ -1,0 +1,66 @@
+<?xml version="1.0" ?>
+<!DOCTYPE PISI SYSTEM "http://www.pisilinux.org/projeler/pisi/pisi-spec.dtd">
+<PISI>
+    <Source>
+        <Name>lua54</Name>
+        <Homepage>http://www.lua.org</Homepage>
+        <Packager>
+            <Name>PisiLinux Community</Name>
+            <Email>admins@pisilinux.org</Email>
+        </Packager>
+        <License>LGPLv2</License>
+        <IsA>library</IsA>
+        <Icon>lua5.4</Icon>
+        <Summary>A light-weight programming language (5.4.x)</Summary>
+        <Description>lua is a powerful light-weight programming language designed for extending applications.</Description>
+        <Archive sha1sum="ced7c0ec99ad9d984ad3e7af5fcd2deef2b33f9f" type="targz">http://www.lua.org/ftp/lua-5.4.8.tar.gz</Archive>
+        <AdditionalFiles>
+            <AdditionalFile target="lua.pc">lua.pc</AdditionalFile>
+        </AdditionalFiles>
+        <BuildDependencies>
+            <Dependency>readline-devel</Dependency>
+        </BuildDependencies>
+        <Patches>
+            <Patch level="1">liblua.so.patch</Patch>
+        </Patches>
+    </Source>
+
+    <Package>
+        <Name>lua54</Name>
+        <RuntimeDependencies>
+            <Dependency>readline</Dependency>
+        </RuntimeDependencies>
+        <Files>
+            <Path fileType="library">/usr/lib/liblua*.so*</Path>
+            <Path fileType="man">/usr/share/man</Path>
+            <Path fileType="doc">/usr/share/doc</Path>
+            <Path fileType="executable">/usr/bin</Path>
+            <Path fileType="data">/usr/share/pixmaps</Path>
+        </Files>
+        <AdditionalFiles>
+            <AdditionalFile owner="root" permission="0644" target="/usr/share/pixmaps/lua5.4.png">lua.png</AdditionalFile>
+        </AdditionalFiles>
+    </Package>
+
+    <Package>
+        <Name>lua54-devel</Name>
+        <Summary>Development files for lua54</Summary>
+        <RuntimeDependencies>
+            <Dependency release="current">lua54</Dependency>
+        </RuntimeDependencies>
+        <Files>
+            <Path fileType="header">/usr/include/lua5.4</Path>
+            <Path fileType="data">/usr/lib/pkgconfig</Path>
+        </Files>
+    </Package>
+
+    <History>
+        <Update release="1">
+            <Date>2026-12-12</Date>
+            <Version>5.4.8</Version>
+            <Comment>First release of lua54 compatibility package.</Comment>
+            <Name>Pisi Linux Community</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
+    </History>
+</PISI>

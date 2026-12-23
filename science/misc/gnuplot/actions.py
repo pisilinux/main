@@ -12,6 +12,7 @@ from pisi.actionsapi import shelltools
 def setup():
     # suppress compiler warnings
     pisitools.cflags.add("-Wno-unused-result -Wno-stringop-overflow")
+    shelltools.export("CXXFLAGS", "%s -std=c++17" % get.CXXFLAGS())
     shelltools.system("MAKEINFO=/usr/bin/makeinfo  WX_CONFIG=/usr/bin/wx-config ./configure --prefix=/usr \
                        --libexecdir=/usr/bin \
                        --with-gihdir=/usr/share/gnuplot \
