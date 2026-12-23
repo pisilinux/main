@@ -1,25 +1,7 @@
-Submitted By:            Xi Ruoyao <xry111 at xry111 dot site>
-Date:                    2022-09-16
-Initial Package Version: 5.4.4
-Upstream Status:         Rejected
-Origin:                  Arch Linux, with some modifications
-Description:             2020-06-30 renodr:
-                         Creates a shared liblua library, as well as
-                         removes optimization since it causes SIGBUS errors,
-                         and sets the search path to /usr from /usr/local.
-                         The initial version of this patch was created by
-                         Igor Zivkovic, before being rediffed for 5.4.0 by
-                         myself with some modifications made.
-                         2022-09-16 xry111:
-                         Remove an extra newline before $(MYLDFLAGS).
-                         MYLDFLAGS is empty by default so it does not break
-                         BLFS build, but it may break a custom build with
-                         tuning or hardening.
-
-diff -Naurp lua-5.4.0.orig/Makefile lua-5.4.0/Makefile
---- lua-5.4.0.orig/Makefile	2020-04-15 07:55:07.000000000 -0500
-+++ lua-5.4.0/Makefile	2020-06-30 13:22:00.997938585 -0500
-@@ -52,7 +52,7 @@ R= $V.0
+diff -Naurp lua-5.5.1.orig/Makefile lua-5.5.1.patched/Makefile
+--- lua-5.5.1.orig/Makefile	2026-07-14 21:25:18.000000000 +0300
++++ lua-5.5.1.patched/Makefile	2026-12-12 16:02:12.414174327 +0300
+@@ -52,7 +52,7 @@ R= $V.1
  all:	$(PLAT)
  
  $(PLATS) help test clean:
@@ -28,10 +10,10 @@ diff -Naurp lua-5.4.0.orig/Makefile lua-5.4.0/Makefile
  
  install: dummy
  	cd src && $(MKDIR) $(INSTALL_BIN) $(INSTALL_INC) $(INSTALL_LIB) $(INSTALL_MAN) $(INSTALL_LMOD) $(INSTALL_CMOD)
-diff -Naurp lua-5.4.0.orig/src/luaconf.h lua-5.4.0/src/luaconf.h
---- lua-5.4.0.orig/src/luaconf.h	2020-06-18 09:25:54.000000000 -0500
-+++ lua-5.4.0/src/luaconf.h	2020-06-30 13:24:59.294932289 -0500
-@@ -227,7 +227,7 @@
+diff -Naurp lua-5.5.1.orig/src/luaconf.h lua-5.5.1.patched/src/luaconf.h
+--- lua-5.5.1.orig/src/luaconf.h	2026-07-24 13:23:07.000000000 +0300
++++ lua-5.5.1.patched/src/luaconf.h	2026-12-12 16:02:12.414232999 +0300
+@@ -241,7 +241,7 @@
  
  #else			/* }{ */
  
@@ -40,20 +22,20 @@ diff -Naurp lua-5.4.0.orig/src/luaconf.h lua-5.4.0/src/luaconf.h
  #define LUA_LDIR	LUA_ROOT "share/lua/" LUA_VDIR "/"
  #define LUA_CDIR	LUA_ROOT "lib/lua/" LUA_VDIR "/"
  
-diff -Naurp lua-5.4.0.orig/src/Makefile lua-5.4.0/src/Makefile
---- lua-5.4.0.orig/src/Makefile	2020-04-15 08:00:29.000000000 -0500
-+++ lua-5.4.0/src/Makefile	2020-06-30 13:24:15.746933827 -0500
+diff -Naurp lua-5.5.1.orig/src/Makefile lua-5.5.1.patched/src/Makefile
+--- lua-5.5.1.orig/src/Makefile	2026-07-15 23:17:33.000000000 +0300
++++ lua-5.5.1.patched/src/Makefile	2026-12-12 16:02:12.414269120 +0300
 @@ -7,7 +7,7 @@
  PLAT= guess
  
  CC= gcc -std=gnu99
--CFLAGS= -O2 -Wall -Wextra -DLUA_COMPAT_5_3 $(SYSCFLAGS) $(MYCFLAGS)
-+CFLAGS= -fPIC -O0 -Wall -Wextra -DLUA_COMPAT_5_3 -DLUA_COMPAT_5_2 -DLUA_COMPAT_5_1 $(SYSCFLAGS) $(MYCFLAGS)
+-CFLAGS= -O2 -Wall -Wextra $(SYSCFLAGS) $(MYCFLAGS)
++CFLAGS= -fPIC -O2 -Wall -Wextra $(SYSCFLAGS) $(MYCFLAGS)
  LDFLAGS= $(SYSLDFLAGS) $(MYLDFLAGS)
  LIBS= -lm $(SYSLIBS) $(MYLIBS)
  
-@@ -33,6 +33,7 @@ CMCFLAGS= -Os
- PLATS= guess aix bsd c89 freebsd generic linux linux-readline macosx mingw posix solaris
+@@ -33,6 +33,7 @@ CMCFLAGS=
+ PLATS= guess aix bsd c89 freebsd generic ios linux linux-readline macosx mingw posix solaris
  
  LUA_A=	liblua.a
 +LUA_SO=  liblua.so

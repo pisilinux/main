@@ -20,13 +20,12 @@ def setup():
     shelltools.export("AUTOPOINT", "true")
     #shelltools.export("CC", "clang")
     #shelltools.export("CXX", "clang++")
-    shelltools.export("LDFLAGS", "-L/usr/lib -llua")
+    shelltools.export("LDFLAGS", "-L/usr/lib/ffmpeg4.4")
     shelltools.export("CFLAGS", "-I/usr/include/samba-4.0")
     shelltools.export("CPPFLAGS", "-I/usr/include/samba-4.0")
     shelltools.export("CXXFLAGS", "-I/usr/include/samba-4.0 -std=c++11")
     shelltools.export("PKG_CONFIG_PATH", "/usr/lib/ffmpeg4.4/pkgconfig")
-    shelltools.export("LUAC", "/usr/bin/luac")
-    shelltools.export("LUA_LIBS", "$(pkg-config --libs lua)")
+    shelltools.export("LUAC", "/usr/bin/luac5.5")
     shelltools.export("RCC", "/usr/bin/rcc")
     shelltools.system("./bootstrap")
     #autotools.autoreconf("-vfi")
@@ -41,7 +40,9 @@ def setup():
                             --with-default-monospace-font=/usr/share/fonts/dejavu/DejaVuSansMono.ttf \
                             --with-x \
                               BUILDCC=gcc \
-                              LUAC=luac  LUA_LIBS='`pkg-config --libs lua`' \
+                              LUAC=/usr/bin/luac5.5 \
+                              LUA_CFLAGS='-I/usr/include' \
+                              LUA_LIBS='-llua -lm -ldl' \
                               RCC=/usr/bin/rcc \
                             --disable-asdcp \
                             --disable-coverage \
