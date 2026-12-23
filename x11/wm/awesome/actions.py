@@ -17,8 +17,8 @@ def setup():
                           -DCMAKE_INSTALL_PREFIX=/usr \
                           -DSYSCONFDIR=/etc \
                           -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-                          -DLUA_LIBRARY=/usr/lib/liblua.so \
-                          -DLUA_INCLUDE_DIR=/usr/include", sourceDir="..")
+                          -DLUA_LIBRARY=/usr/lib/liblua5.4.so \
+                          -DLUA_INCLUDE_DIR=/usr/include/lua5.4", sourceDir="..")
 
 def build():
     shelltools.cd("build")
