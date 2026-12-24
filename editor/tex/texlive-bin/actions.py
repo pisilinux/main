@@ -20,6 +20,7 @@ buildDir = 'build'
 
 def setup():
     shelltools.export("CFLAGS", " -std=gnu17")
+    shelltools.export("CXXFLAGS", "%s -std=c++17" % get.CXXFLAGS())
     shelltools.system("sed -i '/AC_SEARCH_LIBS/a KPSE_KPATHSEA_FLAGS' texk/bibtex-x/configure.ac")
     shelltools.system("sed -i s/SELFAUTOPARENT/TEXMFROOT/ texk/tex4htk/t4ht.c")
 
