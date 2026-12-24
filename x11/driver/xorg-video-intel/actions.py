@@ -20,6 +20,7 @@ def setup():
 
     autotools.configure("--enable-dri \
                          --enable-sna \
+                         --with-default-dri=3 \
                          --enable-uxa")
     
     pisitools.dosed("libtool", " -shared ", " -Wl,-O1,--as-needed -shared ")
