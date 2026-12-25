@@ -10,6 +10,7 @@ from pisi.actionsapi import shelltools
 from pisi.actionsapi import get
 
 def setup():
+    shelltools.system("sed -i 's/shadowUpdatePackedWeak()[[:space:]]*/shadowUpdatePacked/g' src/via_driver.c")
     pisitools.cflags.add("-fcommon -fno-plt")
     shelltools.export("CXXFLAGS", "-fno-plt")
     autotools.autoreconf("-if")
