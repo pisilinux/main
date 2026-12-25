@@ -1,0 +1,23 @@
+diff -Nuar a/src/vloaduc.c b/src/vloaduc.c
+--- a/src/vloaduc.c	2018-05-18 19:56:12.000000000 +0300
++++ b/src/vloaduc.c	2026-12-25 21:14:55.466369790 +0300
+@@ -17,6 +17,8 @@
+ #include <fcntl.h>
+ #include <stdio.h>
+ #include <unistd.h>
++#include <byteswap.h>
++#include <stdint.h>
+ #ifdef HAVE_ELF_H
+ #include <elf.h>
+ #endif
+@@ -31,8 +33,8 @@
+ #ifdef X_LITTLE_ENDIAN
+ 
+ /* maybe swap word */
+-#define SW32(x) lswapl(x)
+-#define SW16(x) lswaps(x)
++#define SW32(x) ((uint32_t)bswap_32((uint32_t)(x)))
++#define SW16(x) ((uint16_t)bswap_16((uint16_t)(x)))
+ #else /* BIG_ENDIAN */
+ #define SW32(x) (x)
+ #define SW16(x) (x)
