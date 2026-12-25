@@ -6,8 +6,13 @@
 from pisi.actionsapi import get
 from pisi.actionsapi import autotools
 from pisi.actionsapi import pisitools
+from pisi.actionsapi import shelltools
+
 
 def setup():
+    # shelltools.system("sed -i 's/\bRemoveEnabledDevice\b/xf86RemoveEnabledDevice/g' src/acecad.c")
+    shelltools.system("sed -i 's/\\bRemoveEnabledDevice\\b/xf86RemoveEnabledDevice/g' src/acecad.c")
+    shelltools.system("sed -i 's/xf86RemoveEnabledDevice *(local->fd)/xf86RemoveEnabledDevice(local)/g' src/acecad.c")
     #autotools.autoreconf("-fiv")
     autotools.configure("\
                          --disable-static \
