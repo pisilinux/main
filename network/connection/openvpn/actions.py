@@ -55,7 +55,7 @@ def install():
     pisitools.domove("/usr/share/openvpn/sample/sample-config-files/openvpn-shutdown.sh", "/etc/openvpn")
     pisitools.domove("/usr/share/openvpn/sample/sample-keys/*.key", "/etc/openvpn")
     pisitools.domove("/usr/share/openvpn/sample/sample-keys/*.crt", "/etc/openvpn")
-    pisitools.domove("/usr/share/openvpn/sample/sample-keys/*.pem", "/etc/openvpn")
+    # pisitools.domove("/usr/share/openvpn/sample/sample-keys/*.pem", "/etc/openvpn")
 
     # EasyRSA
     pisitools.dobin("EasyRSA-3.1.7/easyrsa")
