@@ -20,8 +20,8 @@ def install():
     autotools.rawInstall('DESTDIR=%s' % get.installDIR())
 
     # provided by util-linux , networkmanager , remove Slackware's makepkg completion
-    blacklist = ["ncal", "makepkg"]
-    for comp in blacklist:
-       pisitools.remove("/usr/share/bash-completion/completions/%s" % comp)
+    # blacklist = ["ncal", "makepkg"]
+    # for comp in blacklist:
+       # pisitools.remove("/usr/share/bash-completion/completions/%s" % comp)
 
     pisitools.dodoc("AUTHORS", "COPYING", "README.md")
