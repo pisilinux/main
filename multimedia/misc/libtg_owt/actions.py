@@ -10,25 +10,30 @@ from pisi.actionsapi import shelltools
 from pisi.actionsapi import autotools
 from pisi.actionsapi import get
 
+# WorkDir = "tg-owt-%s" % get.workDIR()
 
 def setup():
     shelltools.cd("%s" % get.workDIR())
     shelltools.move("tg_owt-*", "tg-owt-%s" % get.srcVERSION())
     shelltools.cd("tg-owt-%s" % get.srcVERSION())
 
-    shelltools.system("git clone https://github.com/google/crc32c")
-    # shelltools.system("git clone https://chromium.googlesource.com/libyuv/libyuv.git")
+    # shelltools.system("git clone https://github.com/google/crc32c")
+    shelltools.system("git clone https://github.com/cisco/sframe.git")
     # shelltools.system("git clone https://github.com/cisco/libsrtp")
-    shelltools.system("git clone https://github.com/abseil/abseil-cpp")
+    # shelltools.system("git clone https://github.com/abseil/abseil-cpp")
 
     # shelltools.system("rm -rf src/third_party/libvpx/source/libvpx")
     # shelltools.move("libvpx/*", "src/third_party/libvpx/source/libvpx")
-    shelltools.move("libyuv*/*", "src/third_party/libyuv")
-    shelltools.move("abseil-cpp/*", "src/third_party/abseil-cpp")
+    shelltools.system("git clone https://chromium.googlesource.com/libyuv/libyuv src/third_party/libyuv")
+    shelltools.system("cd src/third_party/libyuv && git checkout 1e2e3a35993609da1d89ac170b907719d555f4b3")
+    # shelltools.system("git clone https://gitlab.com/chromiumsrc/libyuv.git")
+
+    # shelltools.move("libyuv/*", "src/third_party/libyuv")
+    shelltools.move("abseil-cpp-*/*", "src/third_party/abseil-cpp")
     shelltools.move("libsrtp*/*", "src/third_party/libsrtp")
-    shelltools.move("crc32c/*", "src/third_party/crc32c/src")
+    # shelltools.move("crc32c/*", "src/third_party/crc32c/src")
     # shelltools.system("rm -rf src/third_party/crc32c/src")
-    # shelltools.move("crc32c-1.1.2/*", "src/third_party/crc32c/src")
+    shelltools.move("sframe/*", "src/third_party/sframe/src")
 
     pisitools.cflags.add(" -ffat-lto-objects")
     pisitools.cxxflags.add(" -ffat-lto-objects -I/usr/include/libdrm")
