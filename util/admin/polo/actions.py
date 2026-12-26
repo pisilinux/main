@@ -11,7 +11,6 @@ from pisi.actionsapi import get
 
 def build():
     shelltools.export("LC_ALL", "en_US.UTF-8")
-    shelltools.system("sed -i 's|term.feed_child(cmd, -1);|term.feed_child(cmd.to_utf8());|g' src/Gtk/TermBox.vala")
     autotools.make()
 
 def install():

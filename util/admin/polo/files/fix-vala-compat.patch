@@ -1,0 +1,162 @@
+diff -u a/src/Gtk/MainMenubar.vala b/src/Gtk/MainMenubar.vala
+--- a/src/Gtk/MainMenubar.vala	2026-12-26 12:32:18.664202763 +0300
++++ b/src/Gtk/MainMenubar.vala	2026-12-26 12:32:18.814163418 +0300
+@@ -1880,7 +1880,7 @@
+ 			window.install_p7zip();
+ 		});
+ 
+-		item.sensitive = (ArchiveTask.7zip_version < 16.02);
++		item.sensitive = (ArchiveTask.sevenzip_version < 16.02);
+ 	}
+ 
+ 	private void add_rebuild_font_cache(Gtk.Menu menu){
+diff -u a/src/Gtk/MainWindow.vala b/src/Gtk/MainWindow.vala
+--- a/src/Gtk/MainWindow.vala	2026-12-26 12:32:18.664241984 +0300
++++ b/src/Gtk/MainWindow.vala	2026-12-26 12:32:18.814430314 +0300
+@@ -601,9 +601,9 @@
+ 			exit(1);
+ 		}
+ 
+-		/*if (ArchiveTask.7zip_version < 0){
++		/*if (ArchiveTask.sevenzip_version < 0){
+ 			string title = _("Missing Dependencies");
+-			message = _("7-Zip version is unsupported") + " (v%s)\n".printf(ArchiveTask.7zip_version_name);
++			message = _("7-Zip version is unsupported") + " (v%s)\n".printf(ArchiveTask.sevenzip_version_name);
+ 			message += _("Please report this by sending an email to teejeetech@gmail.com");
+ 			gtk_messagebox(title, message, this, true);
+ 			exit (1);
+diff -u a/src/Gtk/ProgressPanel.vala b/src/Gtk/ProgressPanel.vala
+--- a/src/Gtk/ProgressPanel.vala	2026-12-26 12:32:18.664705314 +0300
++++ b/src/Gtk/ProgressPanel.vala	2026-12-26 12:32:18.808808771 +0300
+@@ -65,7 +65,7 @@
+ 
+ 	public signal void task_complete();
+ 
+-	public ProgressPanel(FileViewPane _pane, Gee.ArrayList<FileItem>? _items, FileActionType _action){
++	protected ProgressPanel(FileViewPane _pane, Gee.ArrayList<FileItem>? _items, FileActionType _action){
+ 		//base(Gtk.Orientation.VERTICAL, 6); // issue with vala
+ 		Object(orientation: Gtk.Orientation.VERTICAL, spacing: 6); // work-around
+ 		margin = 6;
+diff -u a/src/Gtk/TermBox.vala b/src/Gtk/TermBox.vala
+--- a/src/Gtk/TermBox.vala	2026-12-26 12:32:18.665367199 +0300
++++ b/src/Gtk/TermBox.vala	2026-12-26 12:32:18.813924693 +0300
+@@ -255,7 +255,7 @@
+ 
+ 		#else 
+  
+-		term.feed_child(cmd, -1);  
++		term.feed_child(cmd.data);  
+ 		
+ 		#endif
+ 	}
+diff -u a/src/Utility/ArchiveTask.vala b/src/Utility/ArchiveTask.vala
+--- a/src/Utility/ArchiveTask.vala	2026-12-26 12:32:18.665739187 +0300
++++ b/src/Utility/ArchiveTask.vala	2026-12-26 12:32:18.814706570 +0300
+@@ -84,7 +84,7 @@
+ 	private MatchInfo match;
+ 	private double dblVal;
+ 
+-	private static string 7zip_version_name;
++	private static string sevenzip_version_name;
+ 
+ 	private Gtk.Window? window = null;
+ 
+@@ -144,9 +144,9 @@
+ 		}
+ 	}
+ 
+-	public static double 7zip_version {
++	public static double sevenzip_version {
+ 		get {
+-			if ((7zip_version_name == null) || (7zip_version_name.length == 0)){
++			if ((sevenzip_version_name == null) || (sevenzip_version_name.length == 0)){
+ 				
+ 				string std_out, std_err;
+ 				exec_sync("7z", out std_out, out std_err);
+@@ -160,14 +160,14 @@
+ 					
+ 					MatchInfo match = regex_match(expression, line);
+ 					if (match != null){
+-						7zip_version_name = match.fetch(1);
++						sevenzip_version_name = match.fetch(1);
+ 					}
+ 					break;
+ 				}
+ 			}
+ 			
+-			if (7zip_version_name.length > 0){
+-				return double.parse(7zip_version_name);
++			if (sevenzip_version_name.length > 0){
++				return double.parse(sevenzip_version_name);
+ 			}
+ 			else{
+ 				return -1;
+@@ -441,7 +441,7 @@
+ 		}
+ 
+ 		// verbose output
+-		if (ArchiveTask.7zip_version >= 15.05){
++		if (ArchiveTask.sevenzip_version >= 15.05){
+ 			cmd += " -bb1";
+ 		}
+ 
+@@ -594,7 +594,7 @@
+ 					escape_single_quote(working_dir),
+ 					escape_single_quote(working_dir));
+ 
+-				if (ArchiveTask.7zip_version >= 15.05){
++				if (ArchiveTask.sevenzip_version >= 15.05){
+ 					cmd += " -bb1";
+ 				}
+ 		
+@@ -619,7 +619,7 @@
+ 			
+ 		cmd += "7z l '%s' -y".printf(escape_single_quote(archive_path));
+ 
+-		if (ArchiveTask.7zip_version >= 15.05){
++		if (ArchiveTask.sevenzip_version >= 15.05){
+ 			cmd += " -bb1";
+ 		}
+ 
+@@ -711,7 +711,7 @@
+ 					escape_single_quote(working_dir),
+ 					escape_single_quote(working_dir));
+ 
+-				if (ArchiveTask.7zip_version >= 15.05){
++				if (ArchiveTask.sevenzip_version >= 15.05){
+ 					cmd += " -bb1";
+ 				}
+ 				
+@@ -750,7 +750,7 @@
+ 		}
+ 		archive.extract_list.clear();
+ 		
+-		if (ArchiveTask.7zip_version >= 15.05){
++		if (ArchiveTask.sevenzip_version >= 15.05){
+ 			cmd += " -bb1";
+ 		}
+ 		
+diff -u a/src/Utility/AsyncTask.vala b/src/Utility/AsyncTask.vala
+--- a/src/Utility/AsyncTask.vala	2026-12-26 12:32:18.665779588 +0300
++++ b/src/Utility/AsyncTask.vala	2026-12-26 12:32:18.813433672 +0300
+@@ -87,7 +87,7 @@
+ 	public signal void stderr_line_read(string line);
+ 	public signal void task_complete();
+ 
+-	public AsyncTask(){
++	protected AsyncTask(){
+ 		init_temp_directories();
+ 	}
+ 
+diff -u a/src/Utility/MediaFile.vala b/src/Utility/MediaFile.vala
+--- a/src/Utility/MediaFile.vala	2026-12-26 12:32:18.666995354 +0300
++++ b/src/Utility/MediaFile.vala	2026-12-26 12:32:18.813715738 +0300
+@@ -634,7 +634,7 @@
+     public string Description = "";
+ 	public bool IsSelected = true;
+ 	
+-	public MediaStream(MediaStreamType _type){
++	protected MediaStream(MediaStreamType _type){
+ 		Type = _type;
+ 	}
+ 	

@@ -1,0 +1,22 @@
+diff -u a/src/Utility/ArchiveTask.vala b/src/Utility/ArchiveTask.vala
+--- a/src/Utility/ArchiveTask.vala	2026-12-26 12:32:18.814706570 +0300
++++ b/src/Utility/ArchiveTask.vala	2026-12-26 12:32:18.905664856 +0300
+@@ -156,7 +156,8 @@
+ 					if ((line == null) || (line.strip().length == 0)){ continue; }
+ 
+ 					// 7-Zip [64] 9.20  Copyright (c) 1999-2010 Igor Pavlov  2010-11-18
+-					string expression = """^[^ \t]+[ ]+[^ \t]+[ ]+([0-9.]*)[ ]+""";
++					// 7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
++					string expression = """^[^ \t]+[ ]+(?:\[[^]]+\][ ]+)?([0-9.]+)[ ]+""";
+ 					
+ 					MatchInfo match = regex_match(expression, line);
+ 					if (match != null){
+@@ -166,7 +167,7 @@
+ 				}
+ 			}
+ 			
+-			if (sevenzip_version_name.length > 0){
++			if ((sevenzip_version_name != null) && (sevenzip_version_name.length > 0)){
+ 				return double.parse(sevenzip_version_name);
+ 			}
+ 			else{
