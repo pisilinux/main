@@ -2,79 +2,273 @@
 <!DOCTYPE PISI SYSTEM "https://pisilinux.org/projeler/pisi/pisi-spec.dtd">
 <PISI>
     <Source>
-        <Name>libsrtp</Name>
-        <Homepage>https://github.com/cisco/libsrtp</Homepage>
+        <Name>libtg_owt</Name>
+        <Homepage>https://github.com/desktop-app/tg_owt</Homepage>
         <Packager>
             <Name>Pisi Linux Admins</Name>
             <Email>admin@pisilinux.org</Email>
         </Packager>
-        <License>BSDv3</License>
+        <License>BSD</License>
         <IsA>library</IsA>
-        <Summary>Secure Real-time Transport Protocol implementation.</Summary>
-        <Description>This package provides an implementation of the Secure Real-time Transport Protocol (SRTP), the Universal Security Transform (UST), and a supporting cryptographic kernel.</Description>
-        <Archive sha1sum="2a037ac5d60c42304ca3631687f66f9f4fecc98f" type="targz">https://github.com/cisco/libsrtp/archive/v2.7.0/libsrtp-2.7.0.tar.gz</Archive>
+        <Summary>WebRTC library - static linked</Summary>
+        <Description>WebRTC library - static linked</Description>
+        <Archive sha1sum="d0ac4763f38851fd976ce8122e5912d670c72c55" type="targz">https://github.com/desktop-app/tg_owt/archive/b0f60203a4348eb4062346a18276170a499f9234.tar.gz</Archive>
+<!--         <Archive sha1sum="6ecf6452664b7705e88f01f204c3c2ed37171ebb" type="tarxz">https://sourceforge.net/projects/pisilinux/files/source/libvpx-20210924.tar.xz</Archive> -->
+        <Archive sha1sum="794cee5ae019288c17817f4a7f5c3600b919fbd5" type="targz" target="tg_owt-b0f60203a4348eb4062346a18276170a499f9234">https://github.com/cisco/libsrtp/archive/v2.8.3/libsrtp-2.8.3.tar.gz</Archive>
+        <Archive sha1sum="8e8d92c57b9ca9c4a36cfa0e7afbbe7e4e8fd3fa" type="targz" target="tg_owt-b0f60203a4348eb4062346a18276170a499f9234">https://github.com/google/crc32c/archive/refs/tags/1.1.2.tar.gz</Archive>
+<!--         <Archive sha1sum="c10126bf66ef0c7bdeefede35fd7ac2cc0e83ddd" type="targz" target="tg_owt-b0f60203a4348eb4062346a18276170a499f9234">https://source.pisilinux.org/libyuv-04821d1.tar.gz</Archive> -->
+        <Archive sha1sum="8c09ef8af38d14ae98cfe045c7a11067701aa2ce" type="targz" target="tg_owt-b0f60203a4348eb4062346a18276170a499f9234">https://github.com/abseil/abseil-cpp/releases/download/20260817.0/abseil-cpp-20260817.0.tar.gz</Archive>
         <BuildDependencies>
-            <Dependency>nss-devel</Dependency>
-            <Dependency>zlib-devel</Dependency>
-            <Dependency>libpcap-devel</Dependency>
+            <Dependency>git</Dependency>
+            <Dependency>ninja</Dependency>
+            <Dependency>cmake</Dependency>
+            <Dependency>pulseaudio</Dependency>
+            <Dependency>yasm-devel</Dependency>
+            <Dependency>unzip</Dependency>
+            <Dependency>libX11-devel</Dependency>
+            <Dependency>mesa-devel</Dependency>
+            <Dependency>libvpx-devel</Dependency>
+            <Dependency>libepoxy-devel</Dependency>
+            <Dependency>pipewire-devel</Dependency>
+            <Dependency>libXtst-devel</Dependency>
+            <Dependency>libopus-devel</Dependency>
             <Dependency>openssl-devel</Dependency>
+            <Dependency>libXrandr-devel</Dependency>
+            <Dependency>libXcomposite-devel</Dependency>
+            <Dependency>libva-devel</Dependency>
+            <Dependency>libjpeg-turbo-devel</Dependency>
+            <Dependency>ffmpeg-devel</Dependency>
+            <Dependency>protobuf-devel</Dependency>
+            <Dependency>pulseaudio-libs-devel</Dependency>
+            <Dependency>alsa-lib-devel</Dependency>
+            <Dependency>python3-setuptools</Dependency>
+            <Dependency>libXdamage-devel</Dependency>
+            <Dependency>openh264-devel</Dependency>
+<!--             <Dependency>abseil-cpp-devel</Dependency> -->
+            <Dependency>egl-wayland-devel</Dependency>
+            <Dependency>libXext-devel</Dependency>
+            <Dependency>libXfixes-devel</Dependency>
+            <Dependency>libXrender-devel</Dependency>
         </BuildDependencies>
         <Patches>
-            <!-- <Patch level="1"></Patch> -->
+<!--             <Patch level="1">0001-Replace-absl-template-nullability-annotations.patch</Patch> -->
+<!--             <Patch level="1">101.patch</Patch> -->
         </Patches>
     </Source>
 
     <Package>
-        <Name>libsrtp</Name>
+        <Name>libtg_owt</Name>
         <RuntimeDependencies>
-            <Dependency>zlib</Dependency>
+            <Dependency>ffmpeg</Dependency>
+            <Dependency>libgcc</Dependency>
+            <Dependency>libopus</Dependency>
             <Dependency>openssl</Dependency>
+            <Dependency>libvpx</Dependency>
+            <Dependency>protobuf</Dependency>
+            <Dependency>openh264</Dependency>
+            <Dependency>libjpeg-turbo</Dependency>
+            <Dependency>libXext</Dependency>
+            <Dependency>libXfixes</Dependency>
+            <Dependency>libXrender</Dependency>
+<!--             <Dependency>abseil-cpp</Dependency> -->
         </RuntimeDependencies>
         <Files>
             <Path fileType="library">/usr/lib</Path>
             <Path fileType="data">/usr/share</Path>
+            <Path fileType="doc">/usr/share/doc</Path>
         </Files>
     </Package>
 
     <Package>
-        <Name>libsrtp-devel</Name>
-        <Summary>Development files for libsrtp</Summary>
+        <Name>libtg_owt-devel</Name>
+        <Summary>Development files for libtg_owt</Summary>
         <RuntimeDependencies>
-            <Dependency>zlib-devel</Dependency>
+            <Dependency release="current">libtg_owt</Dependency>
+	    <Dependency>yasm-devel</Dependency>
+	    <Dependency>unzip</Dependency>
+            <Dependency>libopus-devel</Dependency>
             <Dependency>openssl-devel</Dependency>
-            <Dependency release="current">libsrtp</Dependency>
+            <Dependency>libXrandr-devel</Dependency>
+            <Dependency>libXcomposite-devel</Dependency>
+            <Dependency>libva-devel</Dependency>
+            <Dependency>libjpeg-turbo-devel</Dependency>
+            <Dependency>ffmpeg-devel</Dependency>
+            <Dependency>protobuf-devel</Dependency>
+            <Dependency>pulseaudio-libs-devel</Dependency>
+            <Dependency>alsa-lib-devel</Dependency>
+            <Dependency>libvpx-devel</Dependency>
         </RuntimeDependencies>
         <Files>
             <Path fileType="header">/usr/include</Path>
-            <Path fileType="data">/usr/lib/pkgconfig</Path>
+            <Path fileType="data">/usr/lib/cmake</Path>
         </Files>
     </Package>
 
     <History>
+        <Update release="22">
+            <Date>2026-12-26</Date>
+            <Version>20261209</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Pisi Linux Community</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
+        <Update release="21">
+            <Date>2026-11-24</Date>
+            <Version>20261013</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Pisi Linux Community</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
+        <Update release="20">
+            <Date>2026-08-21</Date>
+            <Version>20260309</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Pisi Linux Community</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
+        <Update release="19">
+            <Date>2026-04-04</Date>
+            <Version>20260309</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Pisi Linux Community</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
+        <Update release="18">
+            <Date>2025-12-04</Date>
+            <Version>20250512</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Pisi Linux Community</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
+        <Update release="18">
+            <Date>2025-10-13</Date>
+            <Version>20250501</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Pisi Linux Community</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
+        <Update release="17">
+            <Date>2025-05-04</Date>
+            <Version>20250501</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Pisi Linux Community</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
+        <Update release="16">
+            <Date>2024-12-18</Date>
+            <Version>20240730</Version>
+            <Comment>Rebuild.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="15">
+            <Date>2024-08-22</Date>
+            <Version>20240730</Version>
+            <Comment>Rebuild.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="14">
+            <Date>2024-08-01</Date>
+            <Version>20240730</Version>
+            <Comment>Rebuild.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="13">
+            <Date>2023-03-26</Date>
+            <Version>20221110</Version>
+            <Comment>Rebuild.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="12">
+            <Date>2023-03-25</Date>
+            <Version>20230314</Version>
+            <Comment>Rebuild.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="11">
+            <Date>2023-01-01</Date>
+            <Version>20221110</Version>
+            <Comment>Rebuild.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="10">
+            <Date>2022-11-25</Date>
+            <Version>20221110</Version>
+            <Comment>Rebuild.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="9">
+            <Date>2022-08-05</Date>
+            <Version>20220508</Version>
+            <Comment>Rebuild.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="8">
+            <Date>2022-06-23</Date>
+            <Version>20220508</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="7">
+            <Date>2022-04-17</Date>
+            <Version>20220414</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="7">
+            <Date>2022-02-24</Date>
+            <Version>20220314</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="6">
+            <Date>2022-01-09</Date>
+            <Version>20211222</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Mustafa Cinasal</Name>
+            <Email>muscnsl@gmail.com</Email>
+        </Update>
+        <Update release="5">
+            <Date>2021-12-14</Date>
+            <Version>20211212</Version>
+            <Comment>Version bump.</Comment>
+            <Name>Pisi Linux Admins</Name>
+            <Email>admin@pisilinux.org</Email>
+        </Update>
         <Update release="4">
-            <Date>2025-10-19</Date>
-            <Version>2.7.0</Version>
+            <Date>2021-12-05</Date>
+            <Version>20211112</Version>
             <Comment>Version bump.</Comment>
             <Name>Pisi Linux Admins</Name>
             <Email>admin@pisilinux.org</Email>
         </Update>
         <Update release="3">
-            <Date>2025-02-06</Date>
-            <Version>2.6.0</Version>
-            <Comment>Version bump.</Comment>
+            <Date>2021-10-20</Date>
+            <Version>20210915</Version>
+            <Comment>Rebuild.</Comment>
             <Name>Pisi Linux Admins</Name>
             <Email>admin@pisilinux.org</Email>
         </Update>
         <Update release="2">
-            <Date>2024-12-18</Date>
-            <Version>2.3.0</Version>
-            <Comment>Rebuild</Comment>
+            <Date>2021-01-26</Date>
+            <Version>20210915</Version>
+            <Comment>Version bump.</Comment>
             <Name>Pisi Linux Admins</Name>
             <Email>admin@pisilinux.org</Email>
         </Update>
         <Update release="1">
-            <Date>2021-04-04</Date>
-            <Version>2.3.0</Version>
+            <Date>2021-01-26</Date>
+            <Version>20210124</Version>
             <Comment>First release</Comment>
             <Name>Pisi Linux Admins</Name>
             <Email>admin@pisilinux.org</Email>
