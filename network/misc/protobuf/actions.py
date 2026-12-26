@@ -8,12 +8,15 @@ from pisi.actionsapi import get
 from pisi.actionsapi import autotools
 from pisi.actionsapi import pisitools
 from pisi.actionsapi import shelltools
+from pisi.actionsapi import python3modules
 from pisi.actionsapi import pythonmodules
 from pisi.actionsapi import cmaketools
 
 WorkDir="%s" % get.srcDIR()
 
 def setup():
+    shelltools.system("""sed -i '/#include "absl\/strings\/ascii.h"/i #include <cstring>' third_party/utf8_range/utf8_validity.cc""")
+    shelltools.system("sed -i 's|import pkg_resources|import importlib.metadata|g' python/setup.py")
     # create a folder for python3 build
     # shelltools.copy("python/",  "python3/")
 
@@ -37,7 +40,7 @@ def build():
     # pythonmodules.compile()
     # shelltools.cd("..")
     shelltools.cd("python")
-    pythonmodules.compile(pyVer="3")
+    python3modules.compile()
     shelltools.cd("..")
 
 # tests successfully completed but takes to much time!
@@ -56,7 +59,7 @@ def install():
     # pythonmodules.install()
     # shelltools.cd("..")
     shelltools.cd("python")
-    pythonmodules.install(pyVer="3")
+    python3modules.install()
     shelltools.cd("..")
 
     pisitools.insinto("/usr/share/vim/vimfiles/syntax/", "editors/proto.vim")
