@@ -10,6 +10,7 @@ from pisi.actionsapi import shelltools
 from pisi.actionsapi import get
 
 def build():
+    shelltools.system("sed -i 's#-Werror ##' wpa_supplicant/Makefile || die")
     shelltools.cd("wpa_supplicant")
 
     #Enable syslog output
