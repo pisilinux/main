@@ -2,21 +2,21 @@
 # -*- coding: utf-8 -*-
 #
 # Licensed under the GNU General Public License, version 3.
-# See the file http://www.gnu.org/licenses/gpl.txt
+# See the file https://www.gnu.org/licenses/gpl-3.0.txt
 
-from pisi.actionsapi import shelltools
-from pisi.actionsapi import autotools
+from pisi.actionsapi import cmaketools
 from pisi.actionsapi import pisitools
+from pisi.actionsapi import shelltools
 from pisi.actionsapi import get
 
+def setup():
+    cmaketools.configure("-DCMAKE_BUILD_TYPE=Release \
+                          -DCMAKE_INSTALL_PREFIX=/usr \
+                          -DBUILD_DOCS=OFF")
+
 def build():
-    autotools.make("CC=%s CFLAGS='%s -fPIC' LDFLAGS='%s'" % (get.CC(), get.CFLAGS(), get.LDFLAGS()))
+    cmaketools.make()
 
 def install():
-    pisitools.dolib_so("libiniparser.so.1")
-    pisitools.dosym("libiniparser.so.1", "/usr/lib/libiniparser.so")
-
-    pisitools.dodir("/usr/include")
-    pisitools.insinto("/usr/include", "src/*.h")
-
-    pisitools.dodoc("README.md", "AUTHORS", "LICENSE")
+    cmaketools.rawInstall("DESTDIR=%s" % get.installDIR())
+    pisitools.dodoc("LICENSE", "README.md")
