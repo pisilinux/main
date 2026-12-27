@@ -15,24 +15,62 @@ WorkDir = "tdesktop-%s-full" % get.srcVERSION()
 wallet_engine_ver = "0.0.7"
 
 def setup():
-    # shelltools.system("rm -rf cmake/external/glib/cppgir/expected-lite")
-    # shelltools.copy("expected-lite-*/*", "cmake/external/glib/cppgir/expected-lite")
-    # shelltools.copy("cppgir-*/*", "cmake/external/glib/cppgir")
+
+    shelltools.system("git clone https://github.com/desktop-app/tinyasr-source.git")
+    shelltools.system("git clone https://github.com/dkaraush/tinylid.git")
+    shelltools.system("git clone https://github.com/desktop-app/tmarkdown.git")
+    shelltools.system("git clone https://github.com/desktop-app/tmath.git")
 
     shelltools.export("NINJAJOBS", "-j 4")
     shelltools.system("patch -p1 < fix-tgcalls-cstdint.patch -d Telegram/ThirdParty/tgcalls")
 
+    # wallet-engine
     shelltools.cd("wallet-engine-%s" % wallet_engine_ver)
     shelltools.system("patch -Np1 < wallet-engine.patch")
-    # 'just' komutu kullanilarak derleniyor
     shelltools.system("just build")
     shelltools.system("just bindings-cpp")
 
-    # Kutuphaneyi ve basliklari gecici bir dizine kur
-    shelltools.system("mkdir -p install/lib install/include/wallet_engine")
-    shelltools.system("cp target/release/libwallet_engine.a install/lib/")
-    shelltools.system("cp bindings/cpp-experimental/* install/include/wallet_engine/")
     shelltools.cd("..")
+    shelltools.system("mkdir -p install/lib install/include/wallet_engine")
+    shelltools.system("cp wallet-engine-%s/target/release/libwallet_engine.a install/lib/" % wallet_engine_ver)
+    shelltools.system("cp wallet-engine-%s/bindings/cpp-experimental/* install/include/wallet_engine/" % wallet_engine_ver)
+
+
+    # tinyasr
+    shelltools.cd ("tinyasr-source")
+    shelltools.system("cargo build --release --features c-api")
+    shelltools.cd("..")
+    shelltools.system("mkdir -p install/lib install/include/tinyasr")
+    shelltools.system("cp tinyasr-source/target/release/libtinyasr.a install/lib/")
+    shelltools.system("cp tinyasr-source/include/* install/include/tinyasr/")
+
+    # tinylid
+    shelltools.cd ("tinylid")
+    shelltools.system("cargo rustc --release --no-default-features --features c-api --lib --crate-type staticlib")
+    shelltools.cd("..")
+    shelltools.system("mkdir -p install/lib install/include/tinylid")
+    shelltools.system("cp tinylid/target/release/libtinylid.a install/lib/")
+    shelltools.system("cp tinylid/include/* install/include/tinylid/")
+
+    # tmarkdown
+    shelltools.cd ("tmarkdown")
+    shelltools.system(
+        "cargo rustc --manifest-path ffi/Cargo.toml "
+        "--release --lib --crate-type staticlib"
+    )
+    shelltools.cd("..")
+    shelltools.system("mkdir -p install/lib install/include/tmarkdown")
+    shelltools.system("cp tmarkdown/target/release/libtmarkdown_c.a install/lib/")
+    shelltools.system("cp tmarkdown/include/* install/include/tmarkdown/")
+
+    # tmath
+    shelltools.cd ("tmath")
+    shelltools.system("cargo rustc --manifest-path ffi/Cargo.toml --release --lib --crate-type staticlib")
+    shelltools.cd("..")
+    shelltools.system("mkdir -p install/lib install/include/tmath install/include/tmath/fonts")
+    shelltools.system("cp tmath/target/release/libtmath_c.a install/lib/")
+    shelltools.system("cp tmath/include/* install/include/tmath/")
+    shelltools.system("cp -r tmath/replay/** install/include/tmath/")
 
 
     # shelltools.system("sed -i 's/DESKTOP_APP_USE_PACKAGED/NO_ONE_WILL_EVER_SET_THIS/' \
@@ -56,9 +94,9 @@ def setup():
         '-DCMAKE_DEPENDS_IN_PROJECT_ONLY=ON',
         '-DTDESKTOP_API_ID=611335',
         '-DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c',
-        '-DCMAKE_PREFIX_PATH="$PWD/wallet-engine-%s/install"' ,
+        '-DCMAKE_PREFIX_PATH="$PWD/install"' ,
         '-DTDESKTOP_LAUNCHER_BASENAME="telegramdesktop"'
-    ]) % (wallet_engine_ver)
+    ])
 
 	# pisitools.cxxflags.add("-g1")
     cmaketools.configure(params)
