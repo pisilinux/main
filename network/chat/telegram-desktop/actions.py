@@ -37,7 +37,7 @@ def setup():
     shelltools.system("git clone https://github.com/i582/wallet-engine.git")
     shelltools.system("git -C wallet-engine checkout e59e0d89d7ee90c388bf36e3334c5b276f396697")
     shelltools.system("cp -r wallet-engine.patch wallet-engine/")
-    shelltools.cd("wallet-engin")
+    shelltools.cd("wallet-engine")
     shelltools.system("patch -Np1 < wallet-engine.patch")
     shelltools.cd("..")
 
