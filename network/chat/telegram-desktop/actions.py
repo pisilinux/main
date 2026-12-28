@@ -12,73 +12,94 @@ from pisi.actionsapi import pisitools
 from pisi.actionsapi import get
 
 WorkDir = "tdesktop-%s-full" % get.srcVERSION()
-wallet_engine_ver = "0.0.7"
+# wallet_engine_ver = "0.0.7"
 
 def setup():
 
+    shelltools.system("git clone https://github.com/dkaraush/tlottie.git")
+    shelltools.system("git -C tlottie checkout 92df98dc209bc39b1e567ec74a8c86a0af5239de")
+
+    # shelltools.system("git clone https://github.com/dkaraush/tinyasr.git")
+    # shelltools.system("git -C tinyasr checkout bd8e59900de75a18ce1dc0041d6afb703a53c117")
     shelltools.system("git clone https://github.com/desktop-app/tinyasr-source.git")
+    # shelltools.system("git -C tinyasr-source checkout 61a47786a9684f7d7931c233e846356c6e6f0c3a")
+    shelltools.system("ln -sfn tinyasr-source tinyasr")
+
     shelltools.system("git clone https://github.com/dkaraush/tinylid.git")
-    shelltools.system("git clone https://github.com/desktop-app/tmarkdown.git")
+    shelltools.system("git -C tinylid checkout dc720ee2289ff0cbf5959a888294be1b928ac072")
+
     shelltools.system("git clone https://github.com/desktop-app/tmath.git")
+    shelltools.system("git -C tmath checkout 07d318749f99f6fb876d94191fb816595eb32eb3")
+
+    shelltools.system("git clone https://github.com/desktop-app/tmarkdown.git")
+    shelltools.system("git -C tmarkdown checkout dd7cf4866be733acc1e22becc257143f4720c198")
+
+    shelltools.system("git clone https://github.com/i582/wallet-engine.git")
+    shelltools.system("git -C wallet-engine checkout e59e0d89d7ee90c388bf36e3334c5b276f396697")
+    shelltools.system("cp -r wallet-engine.patch wallet-engine/")
+    shelltools.cd("wallet-engin")
+    shelltools.system("patch -Np1 < wallet-engine.patch")
+    shelltools.cd("..")
+
+    shelltools.system(
+        "cargo fetch --locked "
+        "--manifest-path wallet-engine/bindgen/cpp/bindgen/Cargo.toml --target host-tuple"
+    )
+    shelltools.system(
+        "cargo fetch --locked "
+        "--manifest-path Telegram/ThirdParty/twidget/rust/Cargo.toml --target host-tuple"
+    )
+
 
     shelltools.export("NINJAJOBS", "-j 4")
-    shelltools.system("patch -p1 < fix-tgcalls-cstdint.patch -d Telegram/ThirdParty/tgcalls")
 
-    # wallet-engine
-    shelltools.cd("wallet-engine-%s" % wallet_engine_ver)
-    shelltools.system("patch -Np1 < wallet-engine.patch")
-    shelltools.system("just build")
-    shelltools.system("just bindings-cpp")
 
+    shelltools.system("cp Telegram/ThirdParty/patches/tdesktop_rust/Cargo.toml tdesktop_rust/")
+    shelltools.system("cp Telegram/ThirdParty/patches/tdesktop_rust/Cargo.lock tdesktop_rust/")
+    shelltools.cd("tdesktop_rust")
+
+    shelltools.export("CARGO_PROFILE_RELEASE_LTO", "true")
+    shelltools.export("CARGO_PROFILE_RELEASE_CODEGEN_UNITS", "1")
+    shelltools.system("cargo fetch --target host-tuple")
+    shelltools.system("cargo rustc --frozen --lib --release --crate-type staticlib,cdylib")
     shelltools.cd("..")
-    shelltools.system("mkdir -p install/lib install/include/wallet_engine")
-    shelltools.system("cp wallet-engine-%s/target/release/libwallet_engine.a install/lib/" % wallet_engine_ver)
-    shelltools.system("cp wallet-engine-%s/bindings/cpp-experimental/* install/include/wallet_engine/" % wallet_engine_ver)
 
+    # 5. Install dizinini hazirla ve kutuphane/basliklari kopyala
+    shelltools.system("mkdir -p install/lib install/include/tinyasr install/include/tinylid")
+    shelltools.system("mkdir -p install/include/tmath install/include/tmarkdown")
+    shelltools.system("mkdir -p install/include/tlottie install/include/wallet_engine")
 
-    # tinyasr
-    shelltools.cd ("tinyasr-source")
-    shelltools.system("cargo build --release --features c-api")
-    shelltools.cd("..")
-    shelltools.system("mkdir -p install/lib install/include/tinyasr")
-    shelltools.system("cp tinyasr-source/target/release/libtinyasr.a install/lib/")
-    shelltools.system("cp tinyasr-source/include/* install/include/tinyasr/")
+    shelltools.system("cp tdesktop_rust/target/release/libtdesktop_rust.a install/lib/")
+    shelltools.system("cp tinyasr/include/tinyasr.h install/include/tinyasr/")
+    shelltools.system("cp tinylid/include/tinylid.h install/include/tinylid/")
+    shelltools.system("cp tmath/include/tmath.h install/include/tmath/")
+    shelltools.system("cp -r tmath/replay/. install/include/tmath/")
+    shelltools.system("cp tmarkdown/include/tmarkdown.h install/include/tmarkdown/")
+    shelltools.system("cp tlottie/include/tlottie.h install/include/tlottie/")
 
-    # tinylid
-    shelltools.cd ("tinylid")
-    shelltools.system("cargo rustc --release --no-default-features --features c-api --lib --crate-type staticlib")
-    shelltools.cd("..")
-    shelltools.system("mkdir -p install/lib install/include/tinylid")
-    shelltools.system("cp tinylid/target/release/libtinylid.a install/lib/")
-    shelltools.system("cp tinylid/include/* install/include/tinylid/")
-
-    # tmarkdown
-    shelltools.cd ("tmarkdown")
+    # 6. wallet_engine C++ bindings
+    shelltools.cd("tdesktop_rust")
     shelltools.system(
-        "cargo rustc --manifest-path ffi/Cargo.toml "
-        "--release --lib --crate-type staticlib"
+        "cargo run --frozen --manifest-path ../wallet-engine/bindgen/cpp/bindgen/Cargo.toml -- "
+        "--library --out-dir ../install/include/wallet_engine "
+        "target/release/libtdesktop_rust.so"
     )
     shelltools.cd("..")
-    shelltools.system("mkdir -p install/lib install/include/tmarkdown")
-    shelltools.system("cp tmarkdown/target/release/libtmarkdown_c.a install/lib/")
-    shelltools.system("cp tmarkdown/include/* install/include/tmarkdown/")
 
-    # tmath
-    shelltools.cd ("tmath")
-    shelltools.system("cargo rustc --manifest-path ffi/Cargo.toml --release --lib --crate-type staticlib")
-    shelltools.cd("..")
-    shelltools.system("mkdir -p install/lib install/include/tmath install/include/tmath/fonts")
-    shelltools.system("cp tmath/target/release/libtmath_c.a install/lib/")
-    shelltools.system("cp tmath/include/* install/include/tmath/")
-    shelltools.system("cp -r tmath/replay/** install/include/tmath/")
+    for lib in ["tinyasr", "tinylid", "tlottie", "tmath", "tmath_c", "tmarkdown", "tmarkdown_c"]:
+        shelltools.system("ln -sfn libtdesktop_rust.a install/lib/lib%s.a" % lib)
+
+    # tdesktop ana derlemesi
+    shelltools.system("patch -p1 < fix-tgcalls-cstdint.patch -d Telegram/ThirdParty/tgcalls")
+    shelltools.system(
+        'echo "target_link_libraries(external_webrtc INTERFACE jpeg Xcomposite Xdamage Xext Xfixes Xrandr Xrender Xtst X11)" | tee -a cmake/external/webrtc/CMakeLists.txt'
+    )
+    pisitools.cxxflags.add(
+        "-Wno-deprecated-declarations -Wno-error=deprecated-declarations "
+        "-Wno-switch -Wp,-U_GLIBCXX_ASSERTIONS -g1"
+    )
 
 
-    # shelltools.system("sed -i 's/DESKTOP_APP_USE_PACKAGED/NO_ONE_WILL_EVER_SET_THIS/' \
-		# cmake/external/rlottie/CMakeLists.txt || die")
-    shelltools.system('echo "target_link_libraries(external_webrtc INTERFACE jpeg Xcomposite Xdamage Xext Xfixes Xrandr Xrender Xtst X11)" | tee -a cmake/external/webrtc/CMakeLists.txt')
-    pisitools.cxxflags.add("-Wno-deprecated-declarations -Wno-error=deprecated-declarations -Wno-switch -Wp,-U_GLIBCXX_ASSERTIONS -g1")
-    # shelltools.system("rm -rf Telegram/ThirdParty/libtgvoip/webrtc_dsp/absl")
-	
     params = ' '.join([
         '-B build',
         '-G Ninja',
@@ -92,8 +113,8 @@ def setup():
         '-DDESKTOP_APP_SPECIAL_TARGET=""',
         '-DDESKTOP_APP_DISABLE_WAYLAND_INTEGRATION=ON',
         '-DCMAKE_DEPENDS_IN_PROJECT_ONLY=ON',
-        '-DTDESKTOP_API_ID=611335',
-        '-DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c',
+        '-DTDESKTOP_API_ID=36716650',
+        '-DTDESKTOP_API_HASH=0cfeed15783eee04ce3111c1ecde9a21',
         '-DCMAKE_PREFIX_PATH="$PWD/install"' ,
         '-DTDESKTOP_LAUNCHER_BASENAME="telegramdesktop"'
     ])
