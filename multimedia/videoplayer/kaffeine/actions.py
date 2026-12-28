@@ -11,8 +11,9 @@ from pisi.actionsapi import get
 
 def setup():
     cmaketools.configure("-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_SKIP_RPATH=ON \
-		-DCMAKE_INSTALL_PREFIX=/usr")
+                          -DCMAKE_SKIP_RPATH=ON \
+                          -DBUILD_TESTING=OFF \
+                          -DCMAKE_INSTALL_PREFIX=/usr")
 
 def build():
     cmaketools.make()
