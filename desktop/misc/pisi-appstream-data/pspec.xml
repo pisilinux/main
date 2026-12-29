@@ -12,21 +12,33 @@
         <IsA>data</IsA>
         <Summary>Appstream data for Pisi GNU/Linux</Summary>
         <Description>Appstream data for Pisi GNU/Linux in order to be used in applications such as GNOME Software, KDE Discover etc.</Description>
-        <Archive sha1sum="385f729af75b47b04efcead3ea360f8376d13eda" type="targz">https://github.com/pisilinux/pisi-appstream-data/archive/refs/tags/20210710.tar.gz</Archive>
+        <Archive sha1sum="385f729af75b47b04efcead3ea360f8376d13eda" type="targz">
+            https://github.com/pisilinux/pisi-appstream-data/archive/refs/tags/20210710.tar.gz
+        </Archive>
         <BuildDependencies>
-            <Dependency>appstream-glib-devel</Dependency>
+            <Dependency>appstream</Dependency>
         </BuildDependencies>
     </Source>
 
     <Package>
         <Name>pisi-appstream-data</Name>
+        <RuntimeDependencies>
+            <Dependency>appstream</Dependency>
+        </RuntimeDependencies>
         <Files>
-            <Path fileType="data">/usr/share/app-info/xmls</Path>
-            <Path fileType="data">/usr/share/app-info/icons</Path>
+            <Path fileType="data">/var/lib/swcatalog/yaml/pisi-1.yml.gz</Path>
+            <Path fileType="data">/var/lib/swcatalog/icons/pisi</Path>
         </Files>
     </Package>
 
     <History>
+        <Update release="2">
+            <Date>2026-12-30</Date>
+            <Version>20261230</Version>
+            <Comment>Migrate catalog to DEP-11 YAML under /var/lib/swcatalog/yaml and link pisi icon sets under /var/lib/swcatalog/icons/pisi for AppStream 1.2.4.</Comment>
+            <Name>Erkan Isik</Name>
+            <Email>erkan@pisilinux.org</Email>
+        </Update>
         <Update release="1">
             <Date>2021-07-10</Date>
             <Version>20210710</Version>
