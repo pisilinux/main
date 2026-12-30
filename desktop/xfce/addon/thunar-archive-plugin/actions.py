@@ -6,18 +6,19 @@
 
 from pisi.actionsapi import autotools
 from pisi.actionsapi import pisitools
+from pisi.actionsapi import mesontools
 from pisi.actionsapi import get
 
 def setup():
-    autotools.configure("--libexecdir=/usr/lib/xfce4 --enable-gtk3 --disable-static")
+    mesontools.configure("--libexecdir=/usr/lib/xfce4")
 
-    pisitools.dosed("libtool", " -shared ", " -Wl,--as-needed -shared ")
+    # pisitools.dosed("libtool", " -shared ", " -Wl,--as-needed -shared ")
 
 def build():
-    autotools.make()
+    mesontools.build()
 
 def install():
-    autotools.rawInstall("DESTDIR=%s" % get.installDIR())
+    mesontools.install()
 
-    pisitools.dodoc("AUTHORS", "ChangeLog", "COPYING", "NEWS")
+    pisitools.dodoc("AUTHORS", "COPYING", "README*")
 
