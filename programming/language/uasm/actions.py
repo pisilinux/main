@@ -14,4 +14,4 @@ def build():
 def install():
     pisitools.dobin("GccUnixR/uasm")
     pisitools.dodoc("*.txt", "README.md", "Doc/*.txt")
-    pisitools.insinto("/usr/share/doc/uasm", "uasm262_ext.pdf", "uasm_extended_guide_v2.62.pdf")
+    pisitools.insinto("/usr/share/doc/uasm", "uasm263_ext.pdf", "uasm_extended_guide_v2.63.pdf")
